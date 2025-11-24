@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CascadeStudentNotes - Classroom Notes Manager</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Loader -->
+    <div id="loader" class="loader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <!-- Header/Navigation -->
+    <header class="bg-white shadow-sm sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex">
+                    <div class="flex-shrink-0 flex items-center">
+                        <span class="text-xl font-bold text-primary"><span style="color: var(--secondary);">Cascade</span>Creations</span>
+                    </div>
+                    <nav class="hidden md:ml-6 md:flex md:space-x-8">
+                        <a href="#dashboard" class="nav-link text-gray-900 hover:text-primary px-3 py-2 text-sm font-medium">Dashboard</a>
+                        <a href="#notes" class="nav-link text-gray-900 hover:text-primary px-3 py-2 text-sm font-medium">Notes</a>
+                        <a href="#uploads" class="nav-link text-gray-900 hover:text-primary px-3 py-2 text-sm font-medium">Materials</a>
+                        <a href="#timetable" class="nav-link text-gray-900 hover:text-primary px-3 py-2 text-sm font-medium">Timetable</a>
+                        <a href="#reminders" class="nav-link text-gray-900 hover:text-primary px-3 py-2 text-sm font-medium">Reminders</a>
+                    </nav>
+                </div>
+                <div class="flex items-center">
+                    <button id="darkModeToggle" class="p-2 rounded-full text-gray-500 hover:bg-gray-100">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="ml-3 btn-primary py-2 px-4 rounded-md text-sm font-medium">
+                        <i class="fas fa-user mr-2"></i>
+                        My Account
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-bg relative overflow-hidden">
+        <div class="hero-overlay"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 relative z-10 fade-in">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">Study Smarter. Stay Organized.</h1>
+                <p class="text-xl text-white opacity-90 mb-8 max-w-3xl mx-auto">
+                    A simple web-based manager for all your classroom notes and materials.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                    <a href="#dashboard" class="bg-white text-primary hover:bg-gray-100 px-6 py-3 rounded-md font-medium text-lg shadow-md transition">
+                        Start Now
+                    </a>
+                    <a href="#features" class="border-2 border-white text-white hover:bg-white hover:bg-opacity-10 px-6 py-3 rounded-md font-medium text-lg transition">
+                        View Features
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Subjects Dashboard -->
+    <section id="dashboard" class="py-12 md:py-16 color-section-primary reveal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-gray-900">Your Subjects</h2>
+                <p class="mt-2 text-gray-600">Organize your learning materials by subject</p>
+            </div>
+            
+            <div class="flex justify-end mb-6">
+                <button id="addSubjectBtn" class="btn-primary px-4 py-2 rounded-md flex items-center">
+                    <i class="fas fa-plus mr-2"></i> Add Subject
+                </button>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="subjects-container">
+                <!-- Subject Cards will be populated by JavaScript -->
+            </div>
+        </div>
+        <div class="section-divider"></div>
+    </section>
+
+    <!-- Notes Workspace -->
+    <section id="notes" class="py-12 md:py-16 bg-white reveal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-gray-900">Notes Workspace</h2>
+                <p class="mt-2 text-gray-600">Capture and organize your thoughts in one place</p>
+            </div>
+            
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Notes Sidebar -->
+                <div class="lg:w-1/3">
+                    <div class="bg-gray-50 rounded-lg shadow-sm p-4">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-lg font-semibold" id="current-subject">Computer Science</h3>
+                            <button class="btn-primary text-sm py-1 px-3 rounded-md" id="newNoteBtn">
+                                <i class="fas fa-plus mr-1"></i> New Note
+                            </button>
+                        </div>
+                        
+                        <div class="space-y-3" id="notes-list">
+                            <!-- Note List Items will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Note Editor -->
+                <div class="lg:w-2/3">
+                    <div class="bg-white rounded-lg shadow-sm p-6">
+                        <div class="mb-4">
+                            <input type="text" placeholder="Note Title" class="w-full text-xl font-medium border-0 border-b border-gray-200 focus:ring-0 focus:border-primary pb-2" id="note-title" value="Data Structures Overview">
+                        </div>
+                        
+                        <div class="mb-4">
+                            <div class="flex justify-between mb-2">
+                                <div class="editor-toolbar">
+                                    <button title="Bold"><i class="fas fa-bold"></i></button>
+                                    <button title="Italic"><i class="fas fa-italic"></i></button>
+                                    <button title="Underline"><i class="fas fa-underline"></i></button>
+                                    <button title="Bulleted List"><i class="fas fa-list-ul"></i></button>
+                                    <button title="Numbered List"><i class="fas fa-list-ol"></i></button>
+                                </div>
+                                <div>
+                                    <select class="text-sm border-gray-300 rounded-md" id="note-tags">
+                                        <option>Algorithms</option>
+                                        <option>Programming</option>
+                                        <option>Theory</option>
+                                        <option>Systems</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="note-content" contenteditable="true" id="note-content">
+                                <h3>Basic Data Structures</h3>
+                                <p>Data structures are ways to organize and store data in a computer so that it can be accessed and modified efficiently. Here are some common data structures:</p>
+                                <ul>
+                                    <li><strong>Arrays:</strong> Collection of elements identified by index</li>
+                                    <li><strong>Linked Lists:</strong> Linear collection of elements where each element points to the next</li>
+                                    <li><strong>Stacks:</strong> LIFO (Last In First Out) data structure</li>
+                                    <li><strong>Queues:</strong> FIFO (First In First Out) data structure</li>
+                                    <li><strong>Trees:</strong> Hierarchical structure with a root value and subtrees as children</li>
+                                    <li><strong>Graphs:</strong> Networks consisting of nodes connected by edges or arcs</li>
+                                    <li><strong>Hash Tables:</strong> Data structure that implements an associative array</li>
+                                </ul>
+                                <p>Each data structure has its own strengths and weaknesses in terms of time complexity for operations like access, insertion, deletion, and searching.</p>
+                                <h3>Applications</h3>
+                                <p>Different data structures are suited for different applications:</p>
+                                <ul>
+                                    <li>Arrays for storing and accessing sequential data</li>
+                                    <li>Linked Lists for dynamic memory allocation</li>
+                                    <li>Stacks for function calls in recursion</li>
+                                    <li>Queues for handling requests on a shared resource</li>
+                                    <li>Trees for hierarchical data representation</li>
+                                    <li>Graphs for networks like social connections or maps</li>
+                                    <li>Hash Tables for dictionaries and caches</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-between">
+                            <div>
+                                <span class="text-sm text-gray-500">Last saved: April 15, 2025 · 10:23 AM</span>
+                            </div>
+                            <div class="space-x-2">
+                                <button class="bg-gray-200 hover:bg-gray-300 text-gray-800 px-4 py-2 rounded-md text-sm font-medium" id="discardBtn">
+                                    Discard Changes
+                                </button>
+                                <button class="btn-primary px-4 py-2 rounded-md text-sm font-medium" id="saveNoteBtn">
+                                    Save Note
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="section-divider"></div>
+    </section>
+
+    <!-- Uploads & Study Materials -->
+    <section id="uploads" class="py-12 md:py-16 color-section-accent reveal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-gray-900">Study Materials</h2>
+                <p class="mt-2 text-gray-600">Upload and organize your files and documents</p>
+            </div>
+            
+            <div class="mb-8">
+                <div class="dropzone">
+                    <div class="text-center">
+                        <i class="fas fa-cloud-upload-alt text-4xl text-primary mb-3"></i>
+                        <h3 class="text-lg font-medium mb-2">Drop files here or click to upload</h3>
+                        <p class="text-sm text-gray-500">Support for PDF, images, and document files</p>
+                        <label class="file-upload-label mt-4 btn-primary">
+                            Upload Study Files
+                            <input type="file" multiple class="file-upload-input">
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mb-6">
+                <div class="flex space-x-4 overflow-x-auto pb-2">
+                    <button class="filter-btn bg-primary text-white px-4 py-2 rounded-md text-sm font-medium" data-filter="all">All Files</button>
+                    <button class="filter-btn bg-gray-200 hover:bg-gray-300 text-gray-800 px-4 py-2 rounded-md text-sm font-medium" data-filter="pdf">PDFs</button>
+                    <button class="filter-btn bg-gray-200 hover:bg-gray-300 text-gray-800 px-4 py-2 rounded-md text-sm font-medium" data-filter="image">Images</button>
+                    <button class="filter-btn bg-gray-200 hover:bg-gray-300 text-gray-800 px-4 py-2 rounded-md text-sm font-medium" data-filter="document">Documents</button>
+                    <button class="filter-btn bg-gray-200 hover:bg-gray-300 text-gray-800 px-4 py-2 rounded-md text-sm font-medium" data-filter="presentation">Presentations</button>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="files-container">
+                <!-- File Cards will be populated by JavaScript -->
+            </div>
+        </div>
+        <div class="section-divider"></div>
+    </section>
+
+    <!-- Timetable Section -->
+    <section id="timetable" class="py-12 md:py-16 bg-white reveal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-gray-900">Weekly Timetable</h2>
+                <p class="mt-2 text-gray-600">Track your classes and schedule</p>
+            </div>
+            
+            <div class="flex justify-end mb-6">
+                <button id="editTimetableBtn" class="btn-primary px-4 py-2 rounded-md flex items-center">
+                    <i class="fas fa-edit mr-2"></i> Edit Timetable
+                </button>
+            </div>
+            
+            <div class="overflow-x-auto">
+                <div class="timetable-grid min-w-[800px]">
+                    <!-- Headers -->
+                    <div class="timetable-cell timetable-header bg-gray-50"></div>
+                    <div class="timetable-cell timetable-header bg-gray-50">Monday</div>
+                    <div class="timetable-cell timetable-header bg-gray-50">Tuesday</div>
+                    <div class="timetable-cell timetable-header bg-gray-50">Wednesday</div>
+                    <div class="timetable-cell timetable-header bg-gray-50">Thursday</div>
+                    <div class="timetable-cell timetable-header bg-gray-50">Friday</div>
+                    <div class="timetable-cell timetable-header bg-gray-50">Saturday</div>
+                    <div class="timetable-cell timetable-header bg-gray-50">Sunday</div>
+                    
+                    <!-- 9:00 AM -->
+                    <div class="timetable-cell timetable-time bg-gray-50">9:00 AM</div>
+                    <div class="timetable-cell">
+                        <div class="timetable-slot bg-blue-100 text-blue-800">
+                            <div>Computer Science</div>
+                            <div class="text-xs">Room 101</div>
+                            <div class="timetable-details">
+                                <div class="font-medium">Computer Science</div>
+                                <div class="text-sm">Prof. Johnson</div>
+                                <div class="text-sm">Room 101</div>
+                                <div class="text-sm">9:00 AM - 10:30 AM</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timetable-cell"></div>
+                    <div class="timetable-cell">
+                        <div class="timetable-slot bg-blue-100 text-blue-800">
+                            <div>Computer Science</div>
+                            <div class="text-xs">Room 101</div>
+                            <div class="timetable-details">
+                                <div class="font-medium">Computer Science</div>
+                                <div class="text-sm">Prof. Johnson</div>
+                                <div class="text-sm">Room 101</div>
+                                <div class="text-sm">9:00 AM - 10:30 AM</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timetable-cell"></div>
+                    <div class="timetable-cell">
+                        <div class="timetable-slot bg-blue-100 text-blue-800">
+                            <div>Computer Science</div>
+                            <div class="text-xs">Room 101</div>
+                            <div class="timetable-details">
+                                <div class="font-medium">Computer Science</div>
+                                <div class="text-sm">Prof. Johnson</div>
+                                <div class="text-sm">Room 101</div>
+                                <div class="text-sm">9:00 AM - 10:30 AM</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timetable-cell"></div>
+                    <div class="timetable-cell"></div>
+                    
+                    <!-- 11:00 AM -->
+                    <div class="timetable-cell timetable-time bg-gray-50">11:00 AM</div>
+                    <div class="timetable-cell"></div>
+                    <div class="timetable-cell">
+                        <div class="timetable-slot bg-green-100 text-green-800">
+                            <div>Mathematics</div>
+                            <div class="text-xs">Room 203</div>
+                            <div class="timetable-details">
+                                <div class="font-medium">Mathematics</div>
+                                <div class="text-sm">Prof. Smith</div>
+                                <div class="text-sm">Room 203</div>
+                                <div class="text-sm">11:00 AM - 12:30 PM</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timetable-cell"></div>
+                    <div class="timetable-cell">
+                        <div class="timetable-slot bg-green-100 text-green-800">
+                            <div>Mathematics</div>
+                            <div class="text-xs">Room 203</div>
+                            <div class="timetable-details">
+                                <div class="font-medium">Mathematics</div>
+                                <div class="text-sm">Prof. Smith</div>
+                                <div class="text-sm">Room 203</div>
+                                <div class="text-sm">11:00 AM - 12:30 PM</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timetable-cell"></div>
+                    <div class="timetable-cell"></div>
+                    <div class="timetable-cell"></div>
+                    
+                    <!-- 1:00 PM -->
+                    <div class="timetable-cell timetable-time bg-gray-50">1:00 PM</div>
+                    <div class="timetable-cell">
+                        <div class="timetable-slot bg-purple-100 text-purple-800">
+                            <div>Literature</div>
+                            <div class="text-xs">Room 305</div>
+                            <div class="timetable-details">
+                                <div class="font-medium">Literature</div>
+                                <div class="text-sm">Prof. Williams</div>
+                                <div class="text-sm">Room 305</div>
+                                <div class="text-sm">1:00 PM - 2:30 PM</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timetable-cell"></div>
+                    <div class="timetable-cell">
+                        <div class="timetable-slot bg-purple-100 text-purple-800">
+                            <div>Literature</div>
+                            <div class="text-xs">Room 305</div>
+                            <div class="timetable-details">
+                                <div class="font-medium">Literature</div>
+                                <div class="text-sm">Prof. Williams</div>
+                                <div class="text-sm">Room 305</div>
+                                <div class="text-sm">1:00 PM - 2:30 PM</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timetable-cell"></div>
+                    <div class="timetable-cell"></div>
+                    <div class="timetable-cell"></div>
+                    <div class="timetable-cell"></div>
+                    
+                    <!-- 3:00 PM -->
+                    <div class="timetable-cell timetable-time bg-gray-50">3:00 PM</div>
+                    <div class="timetable-cell"></div>
+                    <div class="timetable-cell">
+                        <div class="timetable-slot bg-amber-100 text-amber-800">
+                            <div>Chemistry</div>
+                            <div class="text-xs">Lab 2</div>
+                            <div class="timetable-details">
+                                <div class="font-medium">Chemistry</div>
+                                <div class="text-sm">Prof. Brown</div>
+                                <div class="text-sm">Lab 2</div>
+                                <div class="text-sm">3:00 PM - 5:00 PM</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timetable-cell"></div>
+                    <div class="timetable-cell">
+                        <div class="timetable-slot bg-amber-100 text-amber-800">
+                            <div>Chemistry</div>
+                            <div class="text-xs">Lab 2</div>
+                            <div class="timetable-details">
+                                <div class="font-medium">Chemistry</div>
+                                <div class="text-sm">Prof. Brown</div>
+                                <div class="text-sm">Lab 2</div>
+                                <div class="text-sm">3:00 PM - 5:00 PM</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timetable-cell"></div>
+                    <div class="timetable-cell"></div>
+                    <div class="timetable-cell"></div>
+                    
+                    <!-- 5:00 PM -->
+                    <div class="timetable-cell timetable-time bg-gray-50">5:00 PM</div>
+                    <div class="timetable-cell">
+                        <div class="timetable-slot bg-red-100 text-red-800">
+                            <div>Study Group</div>
+                            <div class="text-xs">Library</div>
+                            <div class="timetable-details">
+                                <div class="font-medium">Study Group</div>
+                                <div class="text-sm">CS Project Team</div>
+                                <div class="text-sm">Library</div>
+                                <div class="text-sm">5:00 PM - 7:00 PM</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timetable-cell"></div>
+                    <div class="timetable-cell"></div>
+                    <div class="timetable-cell"></div>
+                    <div class="timetable-cell">
+                        <div class="timetable-slot bg-red-100 text-red-800">
+                            <div>Study Group</div>
+                            <div class="text-xs">Library</div>
+                            <div class="timetable-details">
+                                <div class="font-medium">Study Group</div>
+                                <div class="text-sm">CS Project Team</div>
+                                <div class="text-sm">Library</div>
+                                <div class="text-sm">5:00 PM - 7:00 PM</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timetable-cell"></div>
+                    <div class="timetable-cell"></div>
+                </div>
+            </div>
+        </div>
+        <div class="section-divider"></div>
+    </section>
+
+    <!-- Reminders & Planner -->
+    <section id="reminders" class="py-12 md:py-16 color-section-warm reveal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-gray-900">Reminders & Planner</h2>
+                <p class="mt-2 text-gray-600">Keep track of deadlines and important tasks</p>
+            </div>
+            
+            <div class="relative mb-6">
+                <button id="addReminderBtn" class="btn-primary px-4 py-2 rounded-md flex items-center ml-auto">
+                    <i class="fas fa-plus mr-2"></i> New Reminder
+                </button>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Reminder Cards -->
+                <div class="reminder-card card bg-white p-5 rounded-lg shadow-sm slide-in">
+                    <div class="flex justify-between items-start mb-3">
+                        <span class="px-2 py-1 rounded text-xs font-medium priority-high">High Priority</span>
+                        <div class="flex space-x-2">
+                            <button class="text-gray-400 hover:text-gray-600">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="text-gray-400 hover:text-red-500">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <h3 class="text-lg font-medium mb-2">Computer Science Project Submission</h3>
+                    <p class="text-gray-600 mb-4 text-sm">Complete the final project for CS435 and submit through the course portal.</p>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <i class="far fa-calendar-alt text-gray-400 mr-2"></i>
+                            <span class="text-sm">April 25, 2025 · 11:59 PM</span>
+                        </div>
+                        <button class="text-primary hover:text-secondary">
+                            <i class="far fa-check-square"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="reminder-card card bg-white p-5 rounded-lg shadow-sm slide-in">
+                    <div class="flex justify-between items-start mb-3">
+                        <span class="px-2 py-1 rounded text-xs font-medium priority-medium">Medium Priority</span>
+                        <div class="flex space-x-2">
+                            <button class="text-gray-400 hover:text-gray-600">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="text-gray-400 hover:text-red-500">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <h3 class="text-lg font-medium mb-2">Read Chapters 7-9 for Literature</h3>
+                    <p class="text-gray-600 mb-4 text-sm">Finish reading assigned chapters and make notes on key themes.</p>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <i class="far fa-calendar-alt text-gray-400 mr-2"></i>
+                            <span class="text-sm">April 20, 2025 · 8:00 AM</span>
+                        </div>
+                        <button class="text-primary hover:text-secondary">
+                            <i class="far fa-check-square"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="reminder-card card bg-white p-5 rounded-lg shadow-sm slide-in">
+                    <div class="flex justify-between items-start mb-3">
+                        <span class="px-2 py-1 rounded text-xs font-medium priority-medium">Medium Priority</span>
+                        <div class="flex space-x-2">
+                            <button class="text-gray-400 hover:text-gray-600">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="text-gray-400 hover:text-red-500">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <h3 class="text-lg font-medium mb-2">Complete Chemistry Lab Report</h3>
+                    <p class="text-gray-600 mb-4 text-sm">Analyze experiment results and complete the lab report document.</p>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <i class="far fa-calendar-alt text-gray-400 mr-2"></i>
+                            <span class="text-sm">April 22, 2025 · 5:00 PM</span>
+                        </div>
+                        <button class="text-primary hover:text-secondary">
+                            <i class="far fa-check-square"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="reminder-card card bg-white p-5 rounded-lg shadow-sm slide-in">
+                    <div class="flex justify-between items-start mb-3">
+                        <span class="px-2 py-1 rounded text-xs font-medium priority-low">Low Priority</span>
+                        <div class="flex space-x-2">
+                            <button class="text-gray-400 hover:text-gray-600">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="text-gray-400 hover:text-red-500">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <h3 class="text-lg font-medium mb-2">Math Study Group Meetup</h3>
+                    <p class="text-gray-600 mb-4 text-sm">Prepare practice problems for the calculus study group session.</p>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <i class="far fa-calendar-alt text-gray-400 mr-2"></i>
+                            <span class="text-sm">April 18, 2025 · 4:00 PM</span>
+                        </div>
+                        <button class="text-primary hover:text-secondary">
+                            <i class="far fa-check-square"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="reminder-card card bg-white p-5 rounded-lg shadow-sm slide-in">
+                    <div class="flex justify-between items-start mb-3">
+                        <span class="px-2 py-1 rounded text-xs font-medium priority-high">High Priority</span>
+                        <div class="flex space-x-2">
+                            <button class="text-gray-400 hover:text-gray-600">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="text-gray-400 hover:text-red-500">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <h3 class="text-lg font-medium mb-2">Mathematics Midterm Exam</h3>
+                    <p class="text-gray-600 mb-4 text-sm">Review all course materials and complete practice problems for the midterm.</p>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <i class="far fa-calendar-alt text-gray-400 mr-2"></i>
+                            <span class="text-sm">April 28, 2025 · 9:00 AM</span>
+                        </div>
+                        <button class="text-primary hover:text-secondary">
+                            <i class="far fa-check-square"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="reminder-card card bg-white p-5 rounded-lg shadow-sm slide-in">
+                    <div class="flex justify-between items-start mb-3">
+                        <span class="px-2 py-1 rounded text-xs font-medium priority-low">Low Priority</span>
+                        <div class="flex space-x-2">
+                            <button class="text-gray-400 hover:text-gray-600">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="text-gray-400 hover:text-red-500">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <h3 class="text-lg font-medium mb-2">Research Paper Topic Selection</h3>
+                    <p class="text-gray-600 mb-4 text-sm">Submit topic proposal for literature research paper.</p>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <i class="far fa-calendar-alt text-gray-400 mr-2"></i>
+                            <span class="text-sm">April 30, 2025 · 11:59 PM</span>
+                        </div>
+                        <button class="text-primary hover:text-secondary">
+                            <i class="far fa-check-square"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="section-divider"></div>
+    </section>
+
+    <!-- Features Highlight Section -->
+    <section id="features" class="py-12 md:py-16 bg-white reveal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900">Key Features</h2>
+                <p class="mt-2 text-gray-600">Everything you need to stay on top of your studies</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature Cards -->
+                <div class="feature-card text-center p-6 rounded-lg">
+                    <div class="inline-flex items-center justify-center h-16 w-16 rounded-full bg-blue-100 text-primary mb-4">
+                        <i class="fas fa-pencil-alt text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Easy Note Management</h3>
+                    <p class="text-gray-600">Create, organize and edit notes for all your subjects in one place. Rich text formatting helps you highlight what matters.</p>
+                </div>
+                
+                <div class="feature-card text-center p-6 rounded-lg">
+                    <div class="inline-flex items-center justify-center h-16 w-16 rounded-full bg-indigo-100 text-secondary mb-4">
+                        <i class="fas fa-th-large text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Organized Subjects</h3>
+                    <p class="text-gray-600">Keep all your academic subjects separate and organized. Add custom icons and categories to find what you need quickly.</p>
+                </div>
+                
+                <div class="feature-card text-center p-6 rounded-lg">
+                    <div class="inline-flex items-center justify-center h-16 w-16 rounded-full bg-green-100 text-success-color mb-4">
+                        <i class="fas fa-file-upload text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">File Uploads</h3>
+                    <p class="text-gray-600">Store and organize all your study materials, from PDFs to presentations. Easy upload and download whenever you need them.</p>
+                </div>
+                
+                <div class="feature-card text-center p-6 rounded-lg">
+                    <div class="inline-flex items-center justify-center h-16 w-16 rounded-full bg-purple-100 text-purple-600 mb-4">
+                        <i class="fas fa-calendar-alt text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Weekly Timetable</h3>
+                    <p class="text-gray-600">Visual schedule of all your classes and study sessions. Never miss a class with clear weekly view of your academic schedule.</p>
+                </div>
+                
+                <div class="feature-card text-center p-6 rounded-lg">
+                    <div class="inline-flex items-center justify-center h-16 w-16 rounded-full bg-red-100 text-danger-color mb-4">
+                        <i class="fas fa-bell text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Reminders & Planner</h3>
+                    <p class="text-gray-600">Keep track of assignments, exams, and deadlines. Set priorities and never miss important academic dates.</p>
+                </div>
+                
+                <div class="feature-card text-center p-6 rounded-lg">
+                    <div class="inline-flex items-center justify-center h-16 w-16 rounded-full bg-amber-100 text-warm-color mb-4">
+                        <i class="fas fa-database text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Local Storage</h3>
+                    <p class="text-gray-600">Your data is saved securely in your browser. Access your notes and materials even when you're offline.</p>
+                </div>
+            </div>
+        </div>
+        <div class="section-divider"></div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-12 md:py-16 color-section-primary reveal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900">Student Feedback</h2>
+                <p class="mt-2 text-gray-600">See what other students are saying</p>
+            </div>
+            
+            <div class="relative">
+                <div id="testimonialCarousel" class="overflow-hidden">
+                    <div class="testimonial-carousel flex transition-transform duration-500">
+                        <!-- Testimonial Cards -->
+                        <div class="testimonial-card flex-none w-full md:w-1/2 lg:w-1/3 p-4">
+                            <div class="bg-white p-6 rounded-lg shadow-sm">
+                                <div class="flex items-center mb-4">
+                                    <div class="h-12 w-12 rounded-full bg-cover bg-center" style="background-image: url('https://cdn.pixabay.com/photo/2017/02/16/23/10/smile-2072907_1280.jpg')"></div>
+                                    <div class="ml-4">
+                                        <h4 class="font-medium">Sarah Johnson</h4>
+                                        <p class="text-sm text-gray-500">Computer Science Major</p>
+                                    </div>
+                                </div>
+                                <p class="text-gray-600">"This note-taking system has completely transformed how I organize my coursework. The ability to have all my subjects in one place with a clean interface has improved my productivity significantly."</p>
+                                <div class="mt-4 text-yellow-400">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="testimonial-card flex-none w-full md:w-1/2 lg:w-1/3 p-4">
+                            <div class="bg-white p-6 rounded-lg shadow-sm">
+                                <div class="flex items-center mb-4">
+                                    <div class="h-12 w-12 rounded-full bg-cover bg-center" style="background-image: url('https://cdn.pixabay.com/photo/2017/08/01/01/33/beanie-2562646_1280.jpg')"></div>
+                                    <div class="ml-4">
+                                        <h4 class="font-medium">David Chen</h4>
+                                        <p class="text-sm text-gray-500">Engineering Student</p>
+                                    </div>
+                                </div>
+                                <p class="text-gray-600">"The timetable and reminder features have been a lifesaver for me. As an engineering student juggling multiple labs and classes, being able to see my schedule at a glance is invaluable."</p>
+                                <div class="mt-4 text-yellow-400">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="testimonial-card flex-none w-full md:w-1/2 lg:w-1/3 p-4">
+                            <div class="bg-white p-6 rounded-lg shadow-sm">
+                                <div class="flex items-center mb-4">
+                                    <div class="h-12 w-12 rounded-full bg-cover bg-center" style="background-image: url('https://cdn.pixabay.com/photo/2017/11/19/07/30/girl-2961959_1280.jpg')"></div>
+                                    <div class="ml-4">
+                                        <h4 class="font-medium">Emily Rodriguez</h4>
+                                        <p class="text-sm text-gray-500">Literature Major</p>
+                                    </div>
+                                </div>
+                                <p class="text-gray-600">"I love how easy it is to upload and organize my reading materials. Being able to access my notes from anywhere has made studying so much more convenient."</p>
+                                <div class="mt-4 text-yellow-400">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button id="prevTestimonial" class="absolute top-1/2 left-0 transform -translate-y-1/2 bg-white p-2 rounded-full shadow-md text-gray-600 hover:text-primary">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                
+                <button id="nextTestimonial" class="absolute top-1/2 right-0 transform -translate-y-1/2 bg-white p-2 rounded-full shadow-md text-gray-600 hover:text-primary">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+        <div class="section-divider"></div>
+    </section>
+
+    <!-- Contact / Feedback Section -->
+    <section id="contact" class="py-12 md:py-16 color-section-accent reveal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900">Contact Us</h2>
+                <p class="mt-2 text-gray-600">Have questions or feedback? We'd love to hear from you.</p>
+            </div>
+            
+            <div class="max-w-3xl mx-auto">
+                <form id="feedbackForm" class="space-y-6">
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-gray-700">Name</label>
+                        <input type="text" id="name" name="name" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary">
+                    </div>
+                    
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+                        <input type="email" id="email" name="email" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary">
+                    </div>
+                    
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-gray-700">Message</label>
+                        <textarea id="message" name="message" rows="4" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary"></textarea>
+                    </div>
+                    
+                    <div>
+                        <button type="submit" class="w-full btn-primary py-2 px-4 rounded-md text-sm font-medium">
+                            Send Message
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-50 border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">CascadeStudentNotes</h3>
+                    <p class="text-gray-600">A modern tool for students to organize their academic life and boost productivity.</p>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#hero" class="text-gray-600 hover:text-primary">Home</a></li>
+                        <li><a href="#dashboard" class="text-gray-600 hover:text-primary">Dashboard</a></li>
+                        <li><a href="#features" class="text-gray-600 hover:text-primary">Features</a></li>
+                        <li><a href="#contact" class="text-gray-600 hover:text-primary">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Connect With Us</h3>
+                    <div class="flex space-x-4">
+                        <a href="javascript:void(0)" class="text-gray-500 hover:text-primary">
+                            <i class="fab fa-facebook-f text-xl"></i>
+                        </a>
+                        <a href="javascript:void(0)" class="text-gray-500 hover:text-primary">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="javascript:void(0)" class="text-gray-500 hover:text-primary">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="javascript:void(0)" class="text-gray-500 hover:text-primary">
+                            <i class="fab fa-linkedin-in text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 pt-8 border-t border-gray-200 text-center">
+                <p class="text-gray-500 text-sm">&copy; 2025 CascadeStudentNotes. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <!-- Add Subject Modal -->
+    <div id="addSubjectModal" class="modal fixed inset-0 z-50 hidden items-center justify-center">
+        <div class="modal-backdrop absolute inset-0"></div>
+        <div class="modal-content relative bg-white rounded-lg shadow-xl max-w-md w-full mx-4">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-xl font-bold text-gray-900">Add New Subject</h3>
+                    <button id="closeSubjectModal" class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <form id="addSubjectForm" class="space-y-4">
+                    <div>
+                        <label for="subjectName" class="block text-sm font-medium text-gray-700">Subject Name</label>
+                        <input type="text" id="subjectName" name="subjectName" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Subject Icon</label>
+                        <div class="mt-2 grid grid-cols-6 gap-2">
+                            <button type="button" class="icon-option p-2 rounded-md border border-gray-200 hover:border-primary text-center">
+                                <i class="fas fa-laptop-code"></i>
+                            </button>
+                            <button type="button" class="icon-option p-2 rounded-md border border-gray-200 hover:border-primary text-center">
+                                <i class="fas fa-calculator"></i>
+                            </button>
+                            <button type="button" class="icon-option p-2 rounded-md border border-gray-200 hover:border-primary text-center">
+                                <i class="fas fa-flask"></i>
+                            </button>
+                            <button type="button" class="icon-option p-2 rounded-md border border-gray-200 hover:border-primary text-center">
+                                <i class="fas fa-book"></i>
+                            </button>
+                            <button type="button" class="icon-option p-2 rounded-md border border-gray-200 hover:border-primary text-center">
+                                <i class="fas fa-language"></i>
+                            </button>
+                            <button type="button" class="icon-option p-2 rounded-md border border-gray-200 hover:border-primary text-center">
+                                <i class="fas fa-globe"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label for="subjectCategory" class="block text-sm font-medium text-gray-700">Category</label>
+                        <input type="text" id="subjectCategory" name="subjectCategory" placeholder="Optional" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary">
+                    </div>
+                    
+                    <div class="pt-4">
+                        <button type="submit" class="w-full btn-primary py-2 px-4 rounded-md text-sm font-medium">
+                            Create Subject
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Reminder Modal -->
+    <div id="addReminderModal" class="modal fixed inset-0 z-50 hidden items-center justify-center">
+        <div class="modal-backdrop absolute inset-0"></div>
+        <div class="modal-content relative bg-white rounded-lg shadow-xl max-w-md w-full mx-4">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-xl font-bold text-gray-900">Add New Reminder</h3>
+                    <button id="closeReminderModal" class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <form id="addReminderForm" class="space-y-4">
+                    <div>
+                        <label for="reminderTitle" class="block text-sm font-medium text-gray-700">Title</label>
+                        <input type="text" id="reminderTitle" name="reminderTitle" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary">
+                    </div>
+                    
+                    <div>
+                        <label for="reminderDetails" class="block text-sm font-medium text-gray-700">Details</label>
+                        <textarea id="reminderDetails" name="reminderDetails" rows="3" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary"></textarea>
+                    </div>
+                    
+                    <div>
+                        <label for="dueDate" class="block text-sm font-medium text-gray-700">Due Date</label>
+                        <input type="text" id="dueDate" name="dueDate" class="datepicker mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary" placeholder="Select date and time">
+                    </div>
+                    
+                    <div>
+                        <label for="priority" class="block text-sm font-medium text-gray-700">Priority</label>
+                        <select id="priority" name="priority" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary">
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                    
+                    <div class="pt-4">
+                        <button type="submit" class="w-full btn-primary py-2 px-4 rounded-md text-sm font-medium">
+                            Create Reminder
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Timetable Modal -->
+    <div id="editTimetableModal" class="modal fixed inset-0 z-50 hidden items-center justify-center">
+        <div class="modal-backdrop absolute inset-0"></div>
+        <div class="modal-content relative bg-white rounded-lg shadow-xl max-w-lg w-full mx-4">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-xl font-bold text-gray-900">Edit Timetable</h3>
+                    <button id="closeTimetableModal" class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <form id="editTimetableForm" class="space-y-4">
+                    <div>
+                        <label for="className" class="block text-sm font-medium text-gray-700">Class Name</label>
+                        <input type="text" id="className" name="className" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary">
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label for="classDay" class="block text-sm font-medium text-gray-700">Day</label>
+                            <select id="classDay" name="classDay" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary">
+                                <option value="monday">Monday</option>
+                                <option value="tuesday">Tuesday</option>
+                                <option value="wednesday">Wednesday</option>
+                                <option value="thursday">Thursday</option>
+                                <option value="friday">Friday</option>
+                                <option value="saturday">Saturday</option>
+                                <option value="sunday">Sunday</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label for="classTime" class="block text-sm font-medium text-gray-700">Time</label>
+                            <select id="classTime" name="classTime" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary">
+                                <option value="9">9:00 AM</option>
+                                <option value="11">11:00 AM</option>
+                                <option value="13">1:00 PM</option>
+                                <option value="15">3:00 PM</option>
+                                <option value="17">5:00 PM</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label for="classLocation" class="block text-sm font-medium text-gray-700">Location</label>
+                        <input type="text" id="classLocation" name="classLocation" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary">
+                    </div>
+                    
+                    <div>
+                        <label for="classInstructor" class="block text-sm font-medium text-gray-700">Instructor</label>
+                        <input type="text" id="classInstructor" name="classInstructor" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary">
+                    </div>
+                    
+                    <div>
+                        <label for="classColor" class="block text-sm font-medium text-gray-700">Color</label>
+                        <div class="mt-2 flex space-x-2">
+                            <button type="button" class="color-option h-8 w-8 rounded-full bg-blue-100 border-2 border-transparent hover:border-blue-600"></button>
+                            <button type="button" class="color-option h-8 w-8 rounded-full bg-green-100 border-2 border-transparent hover:border-green-600"></button>
+                            <button type="button" class="color-option h-8 w-8 rounded-full bg-purple-100 border-2 border-transparent hover:border-purple-600"></button>
+                            <button type="button" class="color-option h-8 w-8 rounded-full bg-amber-100 border-2 border-transparent hover:border-amber-600"></button>
+                            <button type="button" class="color-option h-8 w-8 rounded-full bg-red-100 border-2 border-transparent hover:border-red-600"></button>
+                        </div>
+                    </div>
+                    
+                    <div class="pt-4 flex space-x-3">
+                        <button type="button" id="deleteTimetableEntry" class="w-1/2 bg-red-50 hover:bg-red-100 text-red-600 py-2 px-4 rounded-md text-sm font-medium border border-red-200">
+                            Delete Entry
+                        </button>
+                        <button type="submit" class="w-1/2 btn-primary py-2 px-4 rounded-md text-sm font-medium">
+                            Save Changes
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast toast-success hidden">
+        <div class="flex items-center">
+            <i class="fas fa-check-circle mr-2"></i>
+            <span id="toastMessage">Success! Your changes have been saved.</span>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="index.js"></script>
+</body>
+</html>
